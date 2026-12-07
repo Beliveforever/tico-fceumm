@@ -91,7 +91,7 @@ target_sources(fceumm_core PRIVATE
 target_include_directories(fceumm_core PRIVATE "${SRC}" "${SRC}/ntsc" "${SRC}/drivers/libretro" "${SRC}/input" "${SRC}/boards" "${LRC}/include")
 target_compile_definitions(fceumm_core PRIVATE __LIBRETRO__ FCEU_VERSION_NUMERIC=9900 FRONTEND_SUPPORTS_RGB565 HAVE_NTSC_FILTER HAVE_HDPACK LSB_FIRST)
 # MinGW-hosted devkitA64 cannot pass all mapper objects to ar in one command.
-foreach(prefix "[0-3]" "[4-9]" "[a-c]" "[d-h]" "[i-m]" "[n-r]" "[s-z]")
+foreach(prefix "[0-3]" "[4-9]" "[a-cA-C]" "[d-hD-H]" "[i-mI-M]" "[n-rN-R]" "[s-zS-Z]")
     file(GLOB batch CONFIGURE_DEPENDS "${SRC}/boards/${prefix}*.c")
     if(batch)
         list(LENGTH mapper_libraries index)
@@ -184,6 +184,14 @@ elseif(GBS_PLATFORM STREQUAL "windows")
         PRE_EXCLUDE_REGEXES "^api-ms-" "^ext-ms-"
         POST_EXCLUDE_REGEXES ".*[/\\\\][Ss][Yy][Ss][Tt][Ee][Mm]32[/\\\\].*"
         RUNTIME DESTINATION .)
+elseif(GBS_PLATFORM STREQUAL "ios")
+    target_sources(woplay-fceumm PRIVATE "${TICO}/deps/volk/volk.c" "${IMGUI}/backends/imgui_impl_sdl2.cpp")
+    include("${HOST}/ios_module.cmake")
+    woplay_link_ios(woplay-fceumm)
+elseif(ANDROID)
+    target_sources(woplay-fceumm PRIVATE "${TICO}/deps/volk/volk.c" "${IMGUI}/backends/imgui_impl_sdl2.cpp")
+    include("${HOST}/android_module.cmake")
+    woplay_link_android(woplay-fceumm)
 elseif(GBS_PLATFORM MATCHES "^(linux|macos)$")
     target_sources(woplay-fceumm PRIVATE "${TICO}/deps/volk/volk.c" "${IMGUI}/backends/imgui_impl_sdl2.cpp")
     woplay_link_posix(woplay-fceumm)
