@@ -1,0 +1,49 @@
+{
+  "id": "fceumm",
+  "name": "FCEUmm",
+  "nro": "woplay-fceumm.nro",
+  "settings": "../../config/cores/fceumm/settings.json",
+  "system_dir": "fceumm",
+  "is_libretro": true,
+  "achievements": true,
+  "systems": [
+    {
+      "slug": "nes",
+      "title": "Nintendo Entertainment System",
+      "short_title": "NES",
+      "extensions": [
+        ".nes",
+        ".fds",
+        ".unf",
+        ".unif",
+        ".zip",
+        ".7z",
+        ".rar"
+      ],
+      "games_file": "nes.dat",
+      "retroachievements_id": 7,
+      "colors": {
+        "start": "E65F7A",
+        "end": "E6A85F",
+        "start_dark": "A84457",
+        "end_dark": "A87A3F"
+      }
+    }
+  ],
+  "version": "0.0.2",
+  "executables": {
+    "windows": "woplay-fceumm.exe"
+  },
+  "profileStorageVersion": 1,
+  "hostSessionVersion": 1,
+  "woplayDisplayConfig": true,
+  "stateExtensions": [
+    ".state",
+    ".state0",
+    ".state1",
+    ".state2",
+    ".state3",
+    ".state4",
+    ".state5"
+  ]
+}

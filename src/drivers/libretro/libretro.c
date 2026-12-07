@@ -3967,6 +3967,11 @@ bool retro_load_game(const struct retro_game_info *info)
 
       strlcpy(content_path, info->path,
             sizeof(content_path));
+      /* WoPlay passes the decoded archive member through the standard libretro ABI. */
+      if (info->data && info->size) {
+         content_data = (const uint8_t *)info->data;
+         content_size = info->size;
+      }
    }
 
 #ifdef HAVE_HDPACK

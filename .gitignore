@@ -19,3 +19,4 @@ build.log
 
 # TicoSecure build secret (shared with tico)
 /tico/TicoSecret.h
+/build/
