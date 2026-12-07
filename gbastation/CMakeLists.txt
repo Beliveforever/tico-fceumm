@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.21)
 project(WoPlay_FCEUmm LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
+if(UNIX AND NOT CMAKE_CROSSCOMPILING)
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+endif()
 get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 set(FRONTEND "${ROOT}/../GBAStationEX" CACHE PATH "WoPlay SDK")
 set(HOST_ROOT "${ROOT}/../woplay-mgba" CACHE PATH "Shared WoPlay Vulkan host")
@@ -104,7 +107,8 @@ list(FILTER cheevos EXCLUDE REGEX "rc_client_external\\.c$")
 add_library(rcheevos STATIC ${cheevos})
 target_include_directories(rcheevos PUBLIC "${ROOT}/rcheevos/include" PRIVATE "${LRC}/include")
 target_compile_definitions(rcheevos PUBLIC RC_CLIENT_SUPPORTS_HASH PRIVATE md5_finish=rc_md5_finish)
-add_executable(woplay-fceumm "${HOST}/shader_workspace.cpp" "${HOST}/session_host.cpp" "${HOST}/menu_host.cpp" "${HOST}/state_store.cpp" "${HOST}/menu_effects.cpp" "${HOST}/rewind_hud.cpp"
+include("${HOST}/desktop_module.cmake")
+woplay_add_session_host(woplay-fceumm "${HOST}/shader_workspace.cpp" "${HOST}/netplay.cpp" "${HOST}/link_room.cpp" "${HOST}/session_host.cpp" "${HOST}/menu_host.cpp" "${HOST}/state_store.cpp" "${HOST}/menu_effects.cpp" "${HOST}/rewind_hud.cpp"
     "${TICO}/TicoMain.cpp" "${TICO}/TicoCore.cpp" "${TICO}/UsbStorage.cpp" "${TICO}/TicoVulkan.cpp" "${TICO}/TicoShaderChain.cpp" "${TICO}/TicoSlang.cpp"
     "${TICO}/overlay/imgui_overlay.cpp" "${TICO}/overlay/overlay_ui.cpp" "${TICO}/overlay/ra_alerts.cpp" "${TICO}/overlay/tico_config.cpp" "${TICO}/overlay/translation_manager.cpp"
     "${TICO}/deps/SPIRV-Reflect/spirv_reflect.c" "${IMGUI}/backends/imgui_impl_vulkan.cpp")
@@ -114,7 +118,12 @@ string(JSON core_version GET "${descriptor_json}" version)
 target_compile_definitions(woplay-fceumm PRIVATE WOPLAY_HOST WOPLAY_FCEUMM IMGUI_IMPL_VULKAN_NO_PROTOTYPES TICO_APP_VERSION="${core_version}")
 target_include_directories(woplay-fceumm PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated" "${FRONTEND}/modules/frontend/src/online" "${FRONTEND}/modules/rendering/src/effects"
     "${IMGUI}" "${IMGUI}/backends" "${FRONTEND}/third_party/json/include/nlohmann" "${TICO}" "${TICO}/deps" "${TICO}/deps/volk" "${TICO}/deps/vulkan-headers" "${TICO}/deps/SPIRV-Reflect" "${LRC}/include")
-target_link_libraries(woplay-fceumm PRIVATE gbs::core_ui "-Wl,--start-group" fceumm_core ${mapper_libraries} "-Wl,--end-group" rcheevos glslang glslang-default-resource-limits Threads::Threads)
+if(APPLE)
+    set(host_core_libraries fceumm_core ${mapper_libraries})
+else()
+    set(host_core_libraries "-Wl,--start-group" fceumm_core ${mapper_libraries} "-Wl,--end-group")
+endif()
+target_link_libraries(woplay-fceumm PRIVATE gbs::core_ui ${host_core_libraries} rcheevos glslang glslang-default-resource-limits Threads::Threads)
 if(GBS_PLATFORM STREQUAL "switch")
     target_sources(woplay-fceumm PRIVATE "${TICO}/TicoStubs.cpp")
     set(MESA_NVK_DIR "${ROOT}/../mesa-switch/builddir-gbs-switch" CACHE PATH "Switch Mesa NVK build")
@@ -175,6 +184,9 @@ elseif(GBS_PLATFORM STREQUAL "windows")
         PRE_EXCLUDE_REGEXES "^api-ms-" "^ext-ms-"
         POST_EXCLUDE_REGEXES ".*[/\\\\][Ss][Yy][Ss][Tt][Ee][Mm]32[/\\\\].*"
         RUNTIME DESTINATION .)
+elseif(GBS_PLATFORM MATCHES "^(linux|macos)$")
+    target_sources(woplay-fceumm PRIVATE "${TICO}/deps/volk/volk.c" "${IMGUI}/backends/imgui_impl_sdl2.cpp")
+    woplay_link_posix(woplay-fceumm)
 else()
     message(FATAL_ERROR "Unsupported FCEUmm module platform: ${GBS_PLATFORM}")
 endif()
