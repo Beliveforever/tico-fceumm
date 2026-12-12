@@ -30,12 +30,16 @@
       }
     }
   ],
-  "version": "0.0.2",
+  "version": "0.0.9",
   "executables": {
+    "linux": "woplay-fceumm",
+    "macos": "woplay-fceumm",
     "windows": "woplay-fceumm.exe"
   },
   "profileStorageVersion": 1,
   "hostSessionVersion": 1,
+  "switchReturnVersion": 1,
+  "userStorageVersion": 1,
   "woplayDisplayConfig": true,
   "stateExtensions": [
     ".state",

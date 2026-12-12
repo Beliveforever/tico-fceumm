@@ -14,6 +14,7 @@ manifest = json.loads((args.installed / "module.json").read_text(encoding="utf8"
 if args.host == "windows":
     manifest.pop("nro")
     entry = manifest["executables"]["windows"]
+    manifest["executables"] = {"windows": entry}
 else:
     manifest.pop("executables")
     entry = manifest["nro"]
