@@ -89,6 +89,7 @@
     "settings_fceumm_display_mode": "Anzeigemodus",
     "settings_fceumm_display_size": "Größe",
     "settings_fceumm_fast_forward_hotkey": "Vorspul-Taste",
+    "settings_fceumm_fast_forward_audio": "Audio during limited fast-forward",
     "settings_fceumm_fast_forward_mode": "Vorspul-Modus",
     "settings_fceumm_fast_forward_speed": "Vorspul-Geschwindigkeit",
     "settings_fceumm_fps_counter": "FPS-Zähler",

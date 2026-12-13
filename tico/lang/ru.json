@@ -89,6 +89,7 @@
     "settings_fceumm_display_mode": "Режим отображения",
     "settings_fceumm_display_size": "Размер",
     "settings_fceumm_fast_forward_hotkey": "Кнопка перемотки",
+    "settings_fceumm_fast_forward_audio": "Audio during limited fast-forward",
     "settings_fceumm_fast_forward_mode": "Режим перемотки",
     "settings_fceumm_fast_forward_speed": "Скорость перемотки",
     "settings_fceumm_fps_counter": "Счётчик FPS",

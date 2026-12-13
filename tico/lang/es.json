@@ -90,6 +90,7 @@
     "settings_fceumm_display_mode": "Modo de pantalla",
     "settings_fceumm_display_size": "Tamaño",
     "settings_fceumm_fast_forward_hotkey": "Botón de avance rápido",
+    "settings_fceumm_fast_forward_audio": "Audio during limited fast-forward",
     "settings_fceumm_fast_forward_mode": "Modo de avance rápido",
     "settings_fceumm_fast_forward_speed": "Velocidad de avance rápido",
     "settings_fceumm_fps_counter": "Contador de FPS",

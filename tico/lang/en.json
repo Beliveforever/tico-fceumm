@@ -96,6 +96,7 @@
     "settings_fceumm_display_mode": "Display Mode",
     "settings_fceumm_display_size": "Size",
     "settings_fceumm_fast_forward_hotkey": "Fast forward button",
+    "settings_fceumm_fast_forward_audio": "Audio during limited fast-forward",
     "settings_fceumm_fast_forward_mode": "Fast forward mode",
     "settings_fceumm_fast_forward_speed": "Fast forward speed",
     "settings_fceumm_fps_counter": "FPS counter",
