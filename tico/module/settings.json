@@ -1486,7 +1486,7 @@
               "key": "fceumm_turbo_enable",
               "label": "settings_fceumm_turbo_enable",
               "type": "enum",
-              "default": "None",
+              "default": "Both",
               "choices": [
                 {
                   "label": "None",

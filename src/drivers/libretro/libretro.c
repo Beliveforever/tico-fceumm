@@ -3011,7 +3011,8 @@ static void FCEUD_UpdateInput(void)
             {
                if (input_cb(player, RETRO_DEVICE_JOYPAD, 0, turbomap[i].retro) || input_cb(player, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3))
                {
-                  if (!turbo_button_toggle[player][i])
+                  /* Hold for half a cycle so games polling every other frame see both edges. */
+                  if (turbo_button_toggle[player][i] < (nes_input.turbo_delay + 2) / 2)
                      input_buf |= turbomap[i].nes;
                   turbo_button_toggle[player][i]++;
                   turbo_button_toggle[player][i] %= nes_input.turbo_delay + 1;
